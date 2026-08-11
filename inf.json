@@ -1,0 +1,12 @@
+{
+  "name": "kshelladdon ksearch",
+  "author": "kriaiss",
+  "version": "1.0.0",
+  "description": "quick web search tab for kshell (google, yandex, youtube, github)",
+  "dependencies": [
+    "pyqt6"
+  ],
+  "settings": [
+    "Open Config"
+  ]
+}
