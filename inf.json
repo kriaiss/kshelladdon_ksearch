@@ -1,12 +1,20 @@
 {
   "name": "kshelladdon ksearch",
   "author": "kriaiss",
-  "version": "1.0.0",
-  "description": "quick web search tab for kshell (google, yandex, youtube, github)",
-  "dependencies": [
-    "pyqt6"
+  "version": "1.0.1",
+  "ktools_version": "2.0.0",
+  "description": "quick web search bar tab for kshell with switchable search engines",
+  "readme": "single-line web search bar inside `kshell` with instant engine switching and custom engines.\n\n**highlights:**\n- **switchable engines**: press `tab` to cycle between google, yandex, youtube, github, and custom engines\n- **browser launch**: type a query and press `return` to open search results directly in your default web browser\n- **custom engines**: open the configuration file from plugin settings (**open config**) to add your own search engines\n\n**requires:** `kshell` · **dependencies:** none",
+  "preview": "ksearch_dark.png",
+  "screenshots": [
+    "ksearch_dark.png",
+    "ksearch_light.png"
   ],
+  "dependencies": [],
   "settings": [
-    "Open Config"
+    "open config"
+  ],
+  "preserve": [
+    "kshelladdon_ksearch.json"
   ]
 }

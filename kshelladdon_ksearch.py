@@ -31,8 +31,21 @@ class SearchTab(QWidget):
         layout.addWidget(self.input, 0, Qt.AlignmentFlag.AlignCenter)
         self.input.installEventFilter(self)
 
+    def showEvent(self, event):
+        super().showEvent(event)
+        QTimer.singleShot(0, self.input.setFocus)
+
+    def mousePressEvent(self, event):
+        self.input.setFocus()
+        super().mousePressEvent(event)
+
     def reset_search(self):
         self.input.clear()
+
+    def update_display(self):
+        self.style().unpolish(self)
+        self.style().polish(self)
+        self.update()
 
     def eventFilter(self, obj, event):
         if event.type() == QEvent.Type.KeyPress:
@@ -69,15 +82,18 @@ class Plugin:
         
         self._load_config()
         self.widget = None
+        self._unloaded = False
         QTimer.singleShot(200, self.register)
 
     def get_actions(self):
         return []
 
     def update_theme(self):
-        pass
+        if self.widget and hasattr(self.widget, "update_display"):
+            self.widget.update_display()
 
     def unload(self):
+        self._unloaded = True
         if self.widget:
             kshell_plugin = self.ktools.plugins.get("kshell")
             if kshell_plugin and hasattr(kshell_plugin, "shell") and kshell_plugin.shell:
@@ -123,10 +139,15 @@ class Plugin:
             print(f"ksearch: failed to save config {e}")
 
     def register(self):
+        if getattr(self, "_unloaded", False):
+            return
         kshell_plugin = self.ktools.plugins.get("kshell")
         if kshell_plugin and hasattr(kshell_plugin, "shell") and kshell_plugin.shell:
-            self.widget = SearchTab(self.config)
-            kshell_plugin.shell.register_tab("search", "search", self.widget)
+            if not self.widget:
+                self.widget = SearchTab(self.config)
+                kshell_plugin.shell.register_tab("search", "search", self.widget)
+        else:
+            QTimer.singleShot(200, self.register)
 
     def open_config(self):
         if not os.path.exists(self.config_path):
